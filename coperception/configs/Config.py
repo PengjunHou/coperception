@@ -15,12 +15,14 @@ class Config(object):
         root="",
         is_cross_road=False,
         use_vis=False,
+        flag = "lowerbound",
     ):
         # for segmentaion task only
         # =========================
         self.num_class = 8
         self.in_channels = 13
         self.nepoch = 10
+        self.flag = flag
 
         self.class_to_rgb = {
             0: [255, 255, 255],  # Unlabeled

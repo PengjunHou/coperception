@@ -202,6 +202,7 @@ class V2XSimDet(Dataset):
 
     def pick_single_agent(self, agent_id, idx):
         empty_flag = False
+        seq_file = ""
         if idx in self.cache[agent_id]:
             gt_dict = self.cache[agent_id][idx]
         else:

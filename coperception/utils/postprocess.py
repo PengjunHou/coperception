@@ -109,7 +109,7 @@ def non_max_suppression(boxes, scores, threshold):
         iter_ixs = np.delete(iter_ixs, remove_ixs)
         iter_ixs = np.delete(iter_ixs, 0)
 
-    print("selected: ", len(pick))
+    # print("selected: ", len(pick))
     return np.array(pick, dtype=np.int32)
 
 

@@ -1,9 +1,22 @@
+import os
 import pathlib
-from distutils.core import setup
 import setuptools
+from setuptools import setup, Extension
+from setuptools.command.build_ext import build_ext
+import pybind11, numpy
 
-# The directory containing this file
 HERE = pathlib.Path(__file__).parent
+CONDA_PREFIX = os.environ["CONDA_PREFIX"]
+EIGEN_INCLUDE = os.path.join(CONDA_PREFIX, "Library", "include", "eigen3")
+
+ext_modules = [
+    Extension(
+        "coperception.utils.mapping.mapping",
+        [str(HERE / "coperception/utils/mapping/dynamic_library/mapping.cpp")],
+        include_dirs=[pybind11.get_include(), numpy.get_include(), EIGEN_INCLUDE],
+        language="c++",
+    )
+]
 
 # The text of the README file
 README = (HERE / "README.md").read_text()
@@ -12,11 +25,12 @@ setup(
     name="coperception",
     version="0.0.11",
     package_data={
-        "": ["*.so"],
+        "": ["*.so", "*.pyd"],
     },
     packages=setuptools.find_packages(),
-    license="apache-2.0",  # Chose a license from here: https://help.github.com/articles/licensing-a-repository
+    license="apache-2.0",
     description="A library for collaborative perception.",
+    long_description_content_type="text/markdown",
     author="AI4CE Lab @NYU",
     author_email="dm4524@nyu.edu",
     url="https://ai4ce.github.io/",
@@ -36,7 +50,7 @@ setup(
         "v2x-communication",
         "multi-agent-perception",
         "3d-scene-understanding",
-    ],  # Keywords that define your package best
+    ],
     install_requires=[
         "numpy",
         "torch",
@@ -51,12 +65,15 @@ setup(
         "terminaltables",
         "shapely",
         "seaborn",
+        "pybind11",
     ],
+    ext_modules=ext_modules,
+    cmdclass={"build_ext": build_ext},
     classifiers=[
-        "Development Status :: 3 - Alpha",  # Chose either "3 - Alpha", "4 - Beta" or "5 - Production/Stable" as the current state of your package
-        "Intended Audience :: Developers",  # Define that your audience are developers
+        "Development Status :: 3 - Alpha",
+        "Intended Audience :: Developers",
         "Topic :: Software Development :: Libraries",
         "License :: OSI Approved :: Apache Software License",
-        "Programming Language :: Python :: 3.7",  # Specify which pyhton versions that you want to support
+        "Programming Language :: Python :: 3.10",
     ],
 )

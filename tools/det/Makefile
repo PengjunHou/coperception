@@ -1,17 +1,17 @@
 # Path to the original V2X-Sim dataset
-original_data_path := /scratch/dm4524/data/V2X-Sim-2
+original_data_path := D:\\Code\\coperception\\data\\v2x_sim_dataset
 # Where to save the created data
-create_data_save_path := /scratch/dm4524/data/V2X-Sim-det
+create_data_save_path := D:\\Code\\coperception\\data\\v2x_sim_dataset\\V2X-Sim-det
 # Index of the begining scene
 scene_begin := 0
  # Index of the ending scene + 1
 scene_end := 100
 # Index of the start agent
-from_agent := 0
+from_agent := 1
 # Index of the end agent + 1
 to_agent := 6
 # [v2.0 / v2.0-mini]
-dataset_version := v2.0
+dataset_version := v2.0-mini
 
 training_script := train_codet.py
 # Path to the created training data

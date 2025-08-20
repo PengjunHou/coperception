@@ -12,6 +12,7 @@ class ConfigGlobal(object):
         loss_type="faf_loss",
         savepath="",
         root="",
+        flag = "lowerbound",
     ):
 
         self.device = None
@@ -21,6 +22,7 @@ class ConfigGlobal(object):
         self.only_det = only_det
         self.code_type = code_type
         self.loss_type = loss_type  # corner_loss faf_loss
+        self.flag = flag
 
         # The specifications for BEV maps
         self.voxel_size = (0.25, 0.25, 0.4)
